@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Manrope", ui-sans-serif, system-ui;
+  background: oklch(0.985 0.003 240);
+  color: oklch(0.135 0.008 240);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0;
+}
+
+.dark body {
+  background: oklch(0.10 0.008 240);
+  color: oklch(0.965 0.004 240);
+}
+
+::selection {
+  background: oklch(0.74 0.16 160 / 0.35);
+}
+
+.surface {
+  background: white;
+  border: 1px solid oklch(0.92 0.005 240);
+}
+
+.dark .surface {
+  background: oklch(0.135 0.008 240 / 0.7);
+  border-color: oklch(0.22 0.008 240);
+  backdrop-filter: blur(12px);
+}
+
+.surface-2 {
+  background: oklch(0.965 0.004 240);
+  border: 1px solid oklch(0.92 0.005 240);
+}
+
+.dark .surface-2 {
+  background: oklch(0.165 0.008 240);
+  border-color: oklch(0.22 0.008 240);
+}
+
+.hairline {
+  border-color: oklch(0.92 0.005 240);
+}
+
+.dark .hairline {
+  border-color: oklch(0.22 0.008 240);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.86 0.006 240);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.26 0.008 240);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(oklch(0.92 0.005 240 / 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.92 0.005 240 / 0.6) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+.dark .grid-bg {
+  background-image:
+    linear-gradient(oklch(0.22 0.008 240 / 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.22 0.008 240 / 0.6) 1px, transparent 1px);
+}
+
+.skel {
+  background: linear-gradient(90deg, oklch(0.92 0.005 240) 0%, oklch(0.965 0.004 240) 50%, oklch(0.92 0.005 240) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+.dark .skel {
+  background: linear-gradient(90deg, oklch(0.18 0.008 240) 0%, oklch(0.22 0.008 240) 50%, oklch(0.18 0.008 240) 100%);
+  background-size: 200% 100%;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.04), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.03), transparent 40%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.dotted-divider {
+  background-image: linear-gradient(to right, oklch(0.86 0.006 240) 50%, transparent 50%);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+  height: 1px;
+}
+
+.dark .dotted-divider {
+  background-image: linear-gradient(to right, oklch(0.30 0.008 240) 50%, transparent 50%);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid oklch(0.66 0.17 160);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
